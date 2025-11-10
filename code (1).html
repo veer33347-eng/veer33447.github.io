@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>I Love You!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ff69b4, #ffb6c1);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        h1 {
+            font-size: 3em;
+            margin-top: 1em;
+        }
+        img {
+            max-width: 300px;
+            width: 80vw;
+            border-radius: 15px;
+            margin: 20px auto 10px;
+            display: block;
+            box-shadow: 0px 4px 15px rgba(255, 20, 147, 0.6);
+            border: 3px solid white;
+        }
+        #message {
+            display: none;
+            font-size: 1.5em;
+            margin: 20px 10px;
+            opacity: 0;
+            transition: opacity 2s;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        button {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border-radius: 10px;
+            margin-top: 20px;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #ff69b4;
+        }
+        .heart {
+            position: absolute;
+            color: #ff1493;
+            font-size: 2em;
+            animation: float 5s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <img src="avani_photo.jpg" alt="Avani's photo" />
+    <h1>My Dearest Avani,</h1>
+    <p>Click the button below to see something special...</p>
+
+    <button onclick="revealMessage()">Reveal My Love</button>
+
+    <div id="message">
+        <p>From the moment I met you, my world turned upside down in the best way possible. Your smile lights up my darkest days, and your laughter is the sweetest melody I've ever heard. 💖</p>
+        
+        <p>I love you more than words can capture—more than the stars in the sky, more than the waves crashing on the shore. You're my everything: my confidant, my adventure partner, and the one who makes my heart skip a beat every single time. 🌟</p>
+        
+        <p>Remember that silly joke we shared on our first date? Or how we danced in the rain like no one was watching? Those moments are etched in my soul, and I can't wait to create a thousand more. You're my sunshine on cloudy days, my calm in the storm, and my forever. 😘</p>
+        
+        <p>Avani, will you be mine? Let's build a life filled with love, laughter, and endless adventures. I promise to cherish you, support you, and love you unconditionally. What do you say? 💕</p>
+    </div>
+
+    <script>
+        function revealMessage() {
+            const msg = document.getElementById('message');
+            msg.style.display = 'block';
+            setTimeout(() => msg.style.opacity = '1', 100);
+        }
+
+        // Floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 1000);
+    </script>
+</body>
+</html>
